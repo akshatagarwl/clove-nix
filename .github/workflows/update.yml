@@ -1,0 +1,37 @@
+name: update
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - run: nix run .#update
+      - name: Open a pull request if clove has a new release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git diff --quiet && exit 0
+          version=$(jq -r .version pkgs/sources.json)
+          branch="update/clove-$version"
+          git ls-remote --exit-code origin "refs/heads/$branch" >/dev/null && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -am "feat: update clove to $version"
+          git push -u origin "$branch"
+          gh pr create --fill --body "Release notes: https://github.com/pierre-borckmans/clove/releases/tag/v$version"
+          # Pull requests opened with GITHUB_TOKEN start no workflows; dispatch CI.
+          gh workflow run ci.yml --ref "$branch"
