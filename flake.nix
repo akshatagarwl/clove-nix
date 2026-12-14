@@ -18,7 +18,11 @@
     }:
     let
       inherit (nixpkgs) lib;
-      systems = builtins.attrNames (lib.importJSON ./pkgs/sources.json).assets;
+      # Release assets on systems nixpkgs still supports: nixpkgs 26.11 dropped
+      # x86_64-darwin, whose asset stays in sources.json for older nixpkgs.
+      systems = lib.intersectLists lib.systems.flakeExposed (
+        builtins.attrNames (lib.importJSON ./pkgs/sources.json).assets
+      );
       forAllSystems = f: lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
     in
     {

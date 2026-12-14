@@ -5,9 +5,10 @@ A Nix flake for [clove](https://github.com/pierre-borckmans/clove) ([clove.fast]
 | System | Release asset |
 | --- | --- |
 | `aarch64-darwin` | `clove-v<version>-aarch64-apple-darwin.tar.gz` (signed, notarized, unchanged) |
-| `x86_64-darwin` | `clove-v<version>-x86_64-apple-darwin.tar.gz` (signed, notarized, unchanged) |
 | `aarch64-linux` | `clove-v<version>-aarch64-unknown-linux-gnu.tar.gz` (ELF interpreter patched) |
 | `x86_64-linux` | `clove-v<version>-x86_64-unknown-linux-gnu.tar.gz` (ELF interpreter patched) |
+
+nixpkgs 26.11 dropped Intel Macs, so the flake does not expose `x86_64-darwin`. The overlay still builds the Intel release on older nixpkgs.
 
 Hashes come from the release's `checksums.txt`. A daily workflow opens a pull request when clove has a new release.
 
