@@ -1,21 +1,21 @@
 {
-  "version": "0.1.49",
+  "version": "0.1.66",
   "assets": {
     "aarch64-darwin": {
       "target": "aarch64-apple-darwin",
-      "hash": "sha256-8vpgFQsks4uzO8N/bN4dNfiFGf0BsxQIwKNNyYrbj2U="
+      "hash": "sha256-MZ76KBx2eoJQiMc2JS+JgtJr2KHD26v1Cevp2N+Bikk="
     },
     "x86_64-darwin": {
       "target": "x86_64-apple-darwin",
-      "hash": "sha256-8hehemLc/W1xT5ET2eygRh9SDqqWap6+5pjpd1EkOpA="
+      "hash": "sha256-2tuU8kCUKMiqmk/GLMcMeSrRfjQUJ57NVltQab7vrG0="
     },
     "aarch64-linux": {
       "target": "aarch64-unknown-linux-gnu",
-      "hash": "sha256-VwWUokYoxyxk7zA/z7RdbhJYDi4C0jd2gQfV2xA04qQ="
+      "hash": "sha256-iup5ZbLiLuElyg2puHsTFEDR1QKUQ+NzLyCtLQgRKAM="
     },
     "x86_64-linux": {
       "target": "x86_64-unknown-linux-gnu",
-      "hash": "sha256-jBM/DXoeB4Y/vYneILCnsVevgSQ2zaDKV+H3ssXKq8k="
+      "hash": "sha256-46q6hQJFjbCrAnGmMc47n0aCUv8nP6XoPLhOuUK85j8="
     }
   }
 }
