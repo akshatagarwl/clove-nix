@@ -25,13 +25,25 @@ jobs:
         run: |
           git diff --quiet && exit 0
           version=$(jq -r .version pkgs/sources.json)
-          branch="update/clove-$version"
-          git ls-remote --exit-code origin "refs/heads/$branch" >/dev/null && exit 0
+          title="feat: update clove to $version"
+          body="Release notes: https://github.com/pierre-borckmans/clove/releases/tag/v$version"
+          # One branch for every release, so a newer one updates the open pull
+          # request instead of adding another. Only this job writes to it.
+          branch="update/clove"
+          if git fetch --depth 1 origin "refs/heads/$branch" 2>/dev/null &&
+            git diff --quiet FETCH_HEAD -- pkgs/sources.json; then
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git commit -am "feat: update clove to $version"
-          git push -u origin "$branch"
-          gh pr create --fill --body "Release notes: https://github.com/pierre-borckmans/clove/releases/tag/v$version"
+          git commit -am "$title"
+          git push --force -u origin "$branch"
+          number=$(gh pr list --head "$branch" --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh pr edit "$number" --title "$title" --body "$body"
+          else
+            gh pr create --head "$branch" --title "$title" --body "$body"
+          fi
           # Pull requests opened with GITHUB_TOKEN start no workflows; dispatch CI.
           gh workflow run ci.yml --ref "$branch"
